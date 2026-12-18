@@ -1,0 +1,33 @@
+@font-face{
+    font-family: 'Luciole';
+    src: url('../fonts/Luciole-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face{
+    font-family: 'HammersmithOne';
+    src: url('../fonts/HammersmithOne-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.bio-text{
+    font-family: 'Luciole', sans-serif;
+}
+
+.main-container{
+    font-family: 'HammersmithOne', sans-serif;
+}
+
+.contact{
+        font-family: 'Luciole', sans-serif;
+}
