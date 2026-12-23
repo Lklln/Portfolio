@@ -67,8 +67,8 @@ font-family: 'Luciole', sans-serif;
     color: #394950;
     font-size: 32px;
     background-color: #34CFFF;
-    padding-top: 50px;
-    padding-bottom: 50px;
+    padding-top: 35px;
+    padding-bottom: 25px;
     padding-left: 100px;
     padding-right: 100px;
     margin-top: 0px;
@@ -77,7 +77,7 @@ font-family: 'Luciole', sans-serif;
     margin-right: 15px;
     transition: all 0.3s ease;
     border-radius: 0px 0px 50px 50px;
-    display: inline-block
+    display: inline-block;
 }
 
 
