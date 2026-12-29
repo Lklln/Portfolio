@@ -14,20 +14,23 @@
     font-display: swap;
 }
 
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     color: #394950;
 }
 
-.body{
+body{
     background-color: #FBF6FF;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+  
+    flex-direction: column;
+    justify-content: flex-start; 
+    padding-top: 140px
 }
 
 .bio-text{
@@ -36,15 +39,105 @@
 
 .main-container{
     width: 100%;
-    padding: 40px;
+    margin-top: 0;
+    padding-bottom: 32px;
+
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+.socials{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding-right: 40px;
+}
+
+.social-btn{
+    flex: 0 0 150px;
+    width: 150px;
+    height: 150px;
+    min-width: 150px;
+    min-height: 150px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.social-btn img, .social-btn svg{
+    width: 150px;
+    height: 150px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.social-btn:hover{
+    transform: scale(0.9);
+}
 
 .contact{
 font-family: 'Luciole', sans-serif;
+padding-right: 40px;
+font-size: 32px;
+color: #FBF6FF;
+translate: -100px 0px;
+z-index: 0;
+gap: 40px;
+}
+
+.contact-pill-email, .contact-pill-phone{
+    background-color: #394950;
+    color: #FBF6FF;
+    min-height: 100px;
+    padding: 24px 48px 24px 90px;
+    border-radius: 0px 100px 100px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+    text-align: right;
+}
+
+.contact-pill-email{
+    width: 600px;
+    margin-bottom: 50px;
+}
+
+.contact-pill-phone{
+    width: 500px;
+}
+
+.contact-pill-email a, .contact-pill-phone span{
+    text-decoration: none;
+    color: #FBF6FF;
+    font-size: 32px;
+}
+
+.profile-image{
+    width: 426px;
+    height: 426px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.profile-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 
