@@ -23,37 +23,155 @@
 
 body{
     background-color: #FBF6FF;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-  
-    flex-direction: column;
-    justify-content: flex-start; 
-    padding-top: 140px
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 170px 32px 64px 32px; /* Platz für fixed <nav> + Seitenränder */
+}
+
+h1, h2, h3, p, ul, ol{
+    width: 100%;
 }
 
 h1{
     font-family: 'HammersmithOne', sans-serif;
     font-size: 54px;
+    color: #34CFFF;
+    text-align: left;
+    padding-top: 8px;
+    padding-bottom: 16px;
+}
+
+h2{
+    font-family: 'HammersmithOne', sans-serif;
+    font-size: 32px;
+    color: #ECDFA9;
+    background-color:#394950;
+    border-radius: 0px 50px 50px 50px;
+    text-align: left;
+    padding: 20px;
+    margin-top: 100px;
+    margin-bottom: 12px;
+}
+
+h3{
+    font-family: 'HammersmithOne', sans-serif;
+    font-size: 24px;
     color: #394950;
     text-align: left;
-    margin-bottom: 32px;
-    padding-top: 32px;
+    padding-top: 24px;
+    padding-bottom: 10px;
 }
 
 p{
     font-family: 'Luciole', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    padding-top: 0;
+    margin-bottom: 20px;
+    max-width: 100%;
+}
+
+ul, ol{
+    padding-left: 24px;
+    margin-bottom: 40px;
+}
+
+li{
+    font-family: 'Luciole', sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    padding-top: 0;
+    margin-bottom: 10px;
+}
+
+li::marker {
+    color: #34CFFF; 
+}
+
+body.about-page {
+    display: block;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 180px 32px 80px 32px;
+}
+
+body.projects-page {
+    display: block;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 180px 32px 80px 32px;
+}
+
+body.about-page > * {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    float: none;
+    position: static;
+    margin-left: 0;
+    margin-right: 0;
+    translate: none;
+}
+
+body.projects-page > * {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    float: none;
+    position: static;
+    margin-left: 0;
+    margin-right: 0;
+    translate: none;
+}
+
+body.about-page h1,
+body.about-page h2,
+body.about-page h3,
+body.about-page p,
+body.about-page ul,
+body.about-page ol {
+    margin-bottom: 20px;
+}
+
+body.projects-page h1,
+body.projects-page h2,
+body.projects-page h3,
+body.projects-page p,
+body.projects-page ul,
+body.projects-page ol {
+    margin-bottom: 20px;
+}
+
+body.about-page ul,
+body.about-page ol {
+    padding-left: 28px;
+}
+
+body.projects-page ul,
+body.projects-page ol {
+    padding-left: 28px;
+}
+
+body.about-page li {
+    padding-top: 0;
+    margin-bottom: 40px;
+}
+
+body.projects-page li {
+    padding-top: 0;
+    margin-bottom: 40px;
 }
 
 .main-container{
     width: 100%;
-    margin-top: 0;
+    max-width: 1400px;
+    margin-top: 20px;
     padding-bottom: 32px;
-
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-left: 70px;
 }
 
 .socials{
@@ -64,7 +182,7 @@ p{
     padding-right: 40px;
 }
 
-.social-btn{
+.social-Git, .social-Lin, .social-Beh{
     flex: 0 0 150px;
     width: 150px;
     height: 150px;
@@ -79,7 +197,7 @@ p{
     transition: transform 0.2s;
 }
 
-.social-btn img, .social-btn svg{
+.social-Git img, .social-Lin img, .social-Beh img, .social-Git svg, .social-Lin svg, .social-Beh svg{
     width: 150px;
     height: 150px;
     aspect-ratio: 1/1;
@@ -90,17 +208,22 @@ p{
     overflow: hidden;
 }
 
-.social-btn:hover{
+.social-Git:hover, .social-Lin:hover, .social-Beh:hover{
     transform: scale(0.9);
 }
+
+.social-Git, .social-Beh{
+  translate: 50px 0px;
+}
+
 
 .contact{
 font-family: 'Luciole', sans-serif;
 padding-right: 40px;
 font-size: 24px;
 color: #FBF6FF;
-translate: -100px 0px;
-z-index: 0;
+translate: -40px 0px; 
+z-index: 1;
 gap: 40px;
 }
 
@@ -116,14 +239,14 @@ gap: 40px;
 
 .contact-pill-email{
     width: 550px;
-    margin-bottom: 50px;
+    margin-bottom: 10px;
     font-size: 28px;
     justify-content: flex-end; 
      text-align: left;
 }
 
 .contact-pill-info{
-    width: 650px;
+    width: 800px;
     font-size: 24px;
     justify-content: flex-end; 
      text-align: right;
@@ -143,7 +266,7 @@ gap: 40px;
     object-position: center;
     flex-shrink: 0;
     overflow: hidden;
-    z-index: 1;
+    z-index: 2;
 }
 
 .profile-image img{
@@ -155,18 +278,20 @@ gap: 40px;
 
 /*Navigation*/
 
-.navbar{
+nav {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
+    z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 180px;
     font-family: 'HammersmithOne', sans-serif;
 }
 
-.nav-link-home, .nav-link-about, .nav-link-projects, .nav-link-ability{
+.nav-link-home, .nav-link-about, .nav-link-projects{
     
     text-decoration: none;
     color: #394950;
@@ -176,10 +301,7 @@ gap: 40px;
     padding-bottom: 25px;
     padding-left: 100px;
     padding-right: 100px;
-    margin-top: 0px;
-    margin-bottom: 15px;
-    margin-left: 15px;
-    margin-right: 15px;
+    margin: 0px 0px 15px 0px;
     transition: all 0.3s ease;
     border-radius: 0px 0px 50px 50px;
     display: inline-block;
@@ -190,10 +312,6 @@ gap: 40px;
     background-color: #ECDFA9;
 }
 
-.nav-link-ability{
-    background-color: #394950;
-    color: #FBF6FF;
-}
 
 .nav-link-home{
 background-color: #FBF6FF;
@@ -201,6 +319,6 @@ border: 4px solid #394950;
 border-top: 0px;
 }
 
-.nav-link-home:hover, .nav-link-about:hover, .nav-link-projects:hover, .nav-link-ability:hover {
+.nav-link-home:hover, .nav-link-about:hover, .nav-link-projects:hover{
     transform: translateY(-10px);
 }
